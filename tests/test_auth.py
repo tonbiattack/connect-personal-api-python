@@ -152,9 +152,10 @@ def test_invalid_explicit_file_does_not_fall_back(
     elif file_state == "directory":
         key_file.mkdir()
 
-    expected_error = OSError if file_state == "directory" else GarminPersonalApiError
-    with pytest.raises(expected_error):
+    with pytest.raises(GarminPersonalApiError) as raised:
         resolve_api_key(env={"GARMIN_PERSONAL_API_KEY": "env-key"}, key_file=key_file)
+    if file_state == "directory":
+        assert str(key_file) in str(raised.value)
 
 
 def test_explicit_key_overrides_invalid_file_and_environment(tmp_path: Path) -> None:

@@ -60,5 +60,10 @@ def resolve_api_key(
             "No personal API key was provided. Pass --api-key/api_key, set "
             f"{env_var}, or create {path}."
         ) from exc
+    except OSError as exc:
+        reason = exc.strerror or str(exc)
+        raise GarminPersonalApiError(
+            f"Personal API key file {path} could not be read: {reason}"
+        ) from exc
     _warn_if_readable_by_others(path, "Personal API key file")
     return _require_nonempty_key(file_value, f"personal API key file {path}")

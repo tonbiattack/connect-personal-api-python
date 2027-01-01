@@ -23,7 +23,7 @@ import logging
 import sys
 from collections.abc import Sequence
 from contextlib import nullcontext
-from datetime import date, datetime
+from datetime import UTC, date, datetime
 from functools import partial
 from pathlib import Path
 from typing import Any
@@ -254,7 +254,7 @@ def main(argv: Sequence[str] | None = None) -> int:
                     )
                 token = authenticator.obtain_token(api_key, force_refresh=refresh_only)
                 if refresh_only:
-                    expires_at = datetime.fromtimestamp(token.expires_at).astimezone()
+                    expires_at = datetime.fromtimestamp(token.expires_at, tz=UTC).astimezone()
                     print(
                         "Cached a new bearer token that expires at "
                         f"{expires_at.isoformat(timespec='seconds')}",
